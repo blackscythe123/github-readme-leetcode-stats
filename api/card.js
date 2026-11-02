@@ -3952,9 +3952,13 @@ function render4(theme, data, x, y, w, opts) {
 }
 
 // src/dynamic-keyframes.ts
+function startOffsetSec(totalDuration = 150, now = Date.now()) {
+  return Math.round(now / 1e3 % totalDuration * 100) / 100;
+}
 function generateKeyframesCSS(isLight = false, totalDuration = 150) {
   const list = palettes_default;
   const n = list.length;
+  const offset = startOffsetSec(totalDuration);
   const p = 100 / n;
   const hold = p * 0.82;
   const activePalettes = list;
@@ -3982,6 +3986,7 @@ ${fillKfs}  }
 ${strokeKfs}  }
   .dyn-fill { animation: ${animName}_fill ${totalDuration}s linear infinite !important; }
   .dyn-stroke { animation: ${animName}_stroke ${totalDuration}s linear infinite !important; }
+  .dyn-fill, .dyn-stroke { animation-delay: -${offset}s !important; }
 `;
 }
 
